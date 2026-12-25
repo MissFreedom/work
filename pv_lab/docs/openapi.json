@@ -1,0 +1,944 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "光伏优化实验分析",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "服务状态与数据源",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog": {
+      "get": {
+        "summary": "场景、场站、模板和可选月份",
+        "operationId": "catalog_api_v1_catalog_get",
+        "parameters": [
+          {
+            "name": "demo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Demo"
+            }
+          },
+          {
+            "name": "scenario",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Scenario"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/matrix": {
+      "get": {
+        "summary": "同站同月严格配对，gain 为小数",
+        "operationId": "matrix_api_v1_matrix_get",
+        "parameters": [
+          {
+            "name": "scenario",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario"
+            }
+          },
+          {
+            "name": "a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "A"
+            }
+          },
+          {
+            "name": "b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "B"
+            }
+          },
+          {
+            "name": "demo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Demo"
+            }
+          },
+          {
+            "name": "station",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Month"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs": {
+      "get": {
+        "summary": "站内运行记录，包含配置与选中月份的评分",
+        "operationId": "runs_api_v1_runs_get",
+        "parameters": [
+          {
+            "name": "scenario",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario"
+            }
+          },
+          {
+            "name": "station",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Station"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Month"
+            }
+          },
+          {
+            "name": "demo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Demo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/slices": {
+      "get": {
+        "summary": "按目标日期和提前量聚合共同有效样本，功率 kW",
+        "operationId": "slices_api_v1_slices_get",
+        "parameters": [
+          {
+            "name": "a_run",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "A Run"
+            }
+          },
+          {
+            "name": "b_run",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "B Run"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Month"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/replay": {
+      "get": {
+        "summary": "指定日期和提前量的逐点预测回放",
+        "operationId": "replay_api_v1_replay_get",
+        "parameters": [
+          {
+            "name": "a_run",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "A Run"
+            }
+          },
+          {
+            "name": "b_run",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "B Run"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Month"
+            }
+          },
+          {
+            "name": "day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Day"
+            }
+          },
+          {
+            "name": "lead_min",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Lead Min"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/effects": {
+      "get": {
+        "summary": "多个候选模板分别与基线配对，默认只计月度",
+        "operationId": "effects_api_v1_effects_get",
+        "parameters": [
+          {
+            "name": "scenario",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scenario"
+            }
+          },
+          {
+            "name": "a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "A"
+            }
+          },
+          {
+            "name": "demo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Demo"
+            }
+          },
+          {
+            "name": "station",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Station"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Month"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports": {
+      "post": {
+        "summary": "导入 JSON 运行与评分、明细，或追加 CSV 明细",
+        "description": "dry_run=true 先校验，false 提交。JSON 示例见 /examples/runs.json，CSV 示例见 /examples/points.csv。CSV 直接提交 text/csv 请求体。",
+        "operationId": "upload_api_v1_imports_post",
+        "parameters": [
+          {
+            "name": "dry_run",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Dry Run"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "runs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "runs": [
+                  {
+                    "run_id": "sample_202603_0",
+                    "template_id": "unet_l1",
+                    "template_name": "Unet · L1",
+                    "seed": 42,
+                    "code_version": "demo_commit_01",
+                    "data_version": "sample_202603",
+                    "config": {
+                      "scenario": "pv_ultra_short",
+                      "station": "sample_feicheng",
+                      "test_months": [
+                        "2026-03-01"
+                      ],
+                      "train_window_months": 12,
+                      "hyperparams": {
+                        "model": "Unet",
+                        "train_epochs": 30,
+                        "loss": "l1loss",
+                        "batch_size": 128,
+                        "learning_rate": 0.005,
+                        "optimizer": "AdamW",
+                        "norm_method": "standard",
+                        "image_size": 6,
+                        "feature_map_channels": [
+                          64,
+                          128,
+                          256
+                        ],
+                        "opt_kwargs": {
+                          "weight_decay": 0.001
+                        },
+                        "patience": 12,
+                        "validation": {
+                          "valid_size": 2016,
+                          "kfold": "false"
+                        },
+                        "seq_len": 192,
+                        "predict_mode": "TimeSeries",
+                        "model_init_level": 1
+                      },
+                      "pv_optim": {
+                        "night_zero": true,
+                        "use_assessment_loss": false
+                      },
+                      "data_deal": 1,
+                      "install_capacity": 20000,
+                      "code_state": {
+                        "framework": "gate_a_baseline_20260907",
+                        "dirty": false
+                      },
+                      "acceptance": {
+                        "metric": "assessment_kwh",
+                        "target": {
+                          "op": "<=",
+                          "value": 33000
+                        }
+                      },
+                      "budget": {
+                        "max_wall_seconds": 14400
+                      },
+                      "created_by": "sample",
+                      "exp_id": "SAMPLE-0"
+                    },
+                    "status": "ok",
+                    "wall_seconds": 520,
+                    "scores": [
+                      {
+                        "month": "2026-03",
+                        "rule_version": "sample_rule_v1",
+                        "protocol_id": "sample_15m_120",
+                        "split_id": "sample_split",
+                        "sample_id": "sample_set_20260318",
+                        "expected_n": 96,
+                        "valid_n": 96,
+                        "assessment_kwh": 1050
+                      }
+                    ]
+                  },
+                  {
+                    "run_id": "sample_202603_1",
+                    "template_id": "unet_assess",
+                    "template_name": "Unet · 考核损失",
+                    "seed": 42,
+                    "code_version": "demo_commit_01",
+                    "data_version": "sample_202603",
+                    "config": {
+                      "scenario": "pv_ultra_short",
+                      "station": "sample_feicheng",
+                      "test_months": [
+                        "2026-03-01"
+                      ],
+                      "train_window_months": 12,
+                      "hyperparams": {
+                        "model": "Unet",
+                        "train_epochs": 30,
+                        "loss": "l1loss",
+                        "batch_size": 128,
+                        "learning_rate": 0.005,
+                        "optimizer": "AdamW",
+                        "norm_method": "standard",
+                        "image_size": 6,
+                        "feature_map_channels": [
+                          64,
+                          128,
+                          256
+                        ],
+                        "opt_kwargs": {
+                          "weight_decay": 0.001
+                        },
+                        "patience": 12,
+                        "validation": {
+                          "valid_size": 2016,
+                          "kfold": "false"
+                        },
+                        "seq_len": 192,
+                        "predict_mode": "TimeSeries",
+                        "model_init_level": 1
+                      },
+                      "pv_optim": {
+                        "night_zero": true,
+                        "use_assessment_loss": true
+                      },
+                      "data_deal": 1,
+                      "install_capacity": 20000,
+                      "code_state": {
+                        "framework": "gate_a_baseline_20260907",
+                        "dirty": false
+                      },
+                      "acceptance": {
+                        "metric": "assessment_kwh",
+                        "target": {
+                          "op": "<=",
+                          "value": 33000
+                        }
+                      },
+                      "budget": {
+                        "max_wall_seconds": 14400
+                      },
+                      "created_by": "sample",
+                      "exp_id": "SAMPLE-1"
+                    },
+                    "status": "ok",
+                    "wall_seconds": 620,
+                    "scores": [
+                      {
+                        "month": "2026-03",
+                        "rule_version": "sample_rule_v1",
+                        "protocol_id": "sample_15m_120",
+                        "split_id": "sample_split",
+                        "sample_id": "sample_set_20260318",
+                        "expected_n": 96,
+                        "valid_n": 96,
+                        "assessment_kwh": 920
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "text/csv": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notes": {
+      "post": {
+        "summary": "保存诊断假设与当前筛选快照",
+        "operationId": "create_note_api_v1_notes_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Note"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "诊断记录及上下文",
+        "operationId": "notes_api_v1_notes_get",
+        "parameters": [
+          {
+            "name": "demo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Demo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notes/{note_id}": {
+      "patch": {
+        "summary": "更新验证状态",
+        "operationId": "update_note_api_v1_notes__note_id__patch",
+        "parameters": [
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Note Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteState"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Note": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "hypothesis": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Hypothesis"
+          },
+          "next_action": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Next Action"
+          },
+          "context": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "hypothesis",
+          "next_action",
+          "context"
+        ],
+        "title": "Note"
+      },
+      "NoteState": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "待验证",
+              "验证中",
+              "已验证",
+              "已排除"
+            ],
+            "title": "State"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "NoteState"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>光伏实验室 · 优化实验分析</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="logo.svg" alt=""><div>光伏实验室<small>PV EXPERIMENTS</small></div></div>
+  <nav id="nav" aria-label="功能导航"></nav>
+  <div class="sideInfo">本地工作区<a href="/docs" target="_blank" rel="noopener">接口文档 ↗</a></div>
+</aside>
+<div class="window">
+  <header><div class="crumb"><span>优化实验分析</span> <span>/</span> <b id="crumb">场站总览</b></div><div class="actions">
+    <label class="source"><select id="source" aria-label="数据源"><option value="1">模拟数据</option><option value="0">导入数据</option></select></label>
+    <button data-page="import" class="primary">导入数据</button>
+  </div></header>
+  <main>
+    <div id="filters"></div>
+    <div id="view" aria-live="polite"><div class="empty">正在加载实验数据…</div></div>
+  </main>
+</div>
+<dialog id="noteDialog">
+<form id="noteForm">
+  <div class="line"><h2>新建诊断记录</h2><button type="button" data-close="noteDialog" aria-label="关闭">×</button></div>
+  <p id="noteContext" class="muted"></p>
+  <label>记录标题<input name="title" required maxlength="128"></label>
+  <label>观察与假设<textarea name="hypothesis" rows="4" required maxlength="2000"></textarea></label>
+  <label>验证计划<textarea name="next_action" rows="3" required maxlength="2000"></textarea></label>
+  <button type="submit" class="primary">保存当前筛选与记录</button>
+</form>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

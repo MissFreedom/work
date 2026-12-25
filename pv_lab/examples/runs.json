@@ -1,0 +1,164 @@
+{
+  "runs": [
+    {
+      "run_id": "sample_202603_0",
+      "template_id": "unet_l1",
+      "template_name": "Unet · L1",
+      "seed": 42,
+      "code_version": "demo_commit_01",
+      "data_version": "sample_202603",
+      "config": {
+        "scenario": "pv_ultra_short",
+        "station": "sample_feicheng",
+        "test_months": [
+          "2026-03-01"
+        ],
+        "train_window_months": 12,
+        "hyperparams": {
+          "model": "Unet",
+          "train_epochs": 30,
+          "loss": "l1loss",
+          "batch_size": 128,
+          "learning_rate": 0.005,
+          "optimizer": "AdamW",
+          "norm_method": "standard",
+          "image_size": 6,
+          "feature_map_channels": [
+            64,
+            128,
+            256
+          ],
+          "opt_kwargs": {
+            "weight_decay": 0.001
+          },
+          "patience": 12,
+          "validation": {
+            "valid_size": 2016,
+            "kfold": "false"
+          },
+          "seq_len": 192,
+          "predict_mode": "TimeSeries",
+          "model_init_level": 1
+        },
+        "pv_optim": {
+          "night_zero": true,
+          "use_assessment_loss": false
+        },
+        "data_deal": 1,
+        "install_capacity": 20000,
+        "code_state": {
+          "framework": "gate_a_baseline_20260907",
+          "dirty": false
+        },
+        "acceptance": {
+          "metric": "assessment_kwh",
+          "target": {
+            "op": "<=",
+            "value": 33000
+          }
+        },
+        "budget": {
+          "max_wall_seconds": 14400
+        },
+        "safety_contract": null,
+        "created_by": "sample",
+        "exp_id": "SAMPLE-0"
+      },
+      "status": "ok",
+      "wall_seconds": 520,
+      "scores": [
+        {
+          "month": "2026-03",
+          "rule_version": "sample_rule_v1",
+          "protocol_id": "sample_15m_120",
+          "split_id": "sample_split",
+          "sample_id": "sample_set_20260318",
+          "expected_n": 96,
+          "valid_n": 96,
+          "assessment_kwh": 1050,
+          "target_kwh": null
+        }
+      ]
+    },
+    {
+      "run_id": "sample_202603_1",
+      "template_id": "unet_assess",
+      "template_name": "Unet · 考核损失",
+      "seed": 42,
+      "code_version": "demo_commit_01",
+      "data_version": "sample_202603",
+      "config": {
+        "scenario": "pv_ultra_short",
+        "station": "sample_feicheng",
+        "test_months": [
+          "2026-03-01"
+        ],
+        "train_window_months": 12,
+        "hyperparams": {
+          "model": "Unet",
+          "train_epochs": 30,
+          "loss": "l1loss",
+          "batch_size": 128,
+          "learning_rate": 0.005,
+          "optimizer": "AdamW",
+          "norm_method": "standard",
+          "image_size": 6,
+          "feature_map_channels": [
+            64,
+            128,
+            256
+          ],
+          "opt_kwargs": {
+            "weight_decay": 0.001
+          },
+          "patience": 12,
+          "validation": {
+            "valid_size": 2016,
+            "kfold": "false"
+          },
+          "seq_len": 192,
+          "predict_mode": "TimeSeries",
+          "model_init_level": 1
+        },
+        "pv_optim": {
+          "night_zero": true,
+          "use_assessment_loss": true
+        },
+        "data_deal": 1,
+        "install_capacity": 20000,
+        "code_state": {
+          "framework": "gate_a_baseline_20260907",
+          "dirty": false
+        },
+        "acceptance": {
+          "metric": "assessment_kwh",
+          "target": {
+            "op": "<=",
+            "value": 33000
+          }
+        },
+        "budget": {
+          "max_wall_seconds": 14400
+        },
+        "safety_contract": null,
+        "created_by": "sample",
+        "exp_id": "SAMPLE-1"
+      },
+      "status": "ok",
+      "wall_seconds": 620,
+      "scores": [
+        {
+          "month": "2026-03",
+          "rule_version": "sample_rule_v1",
+          "protocol_id": "sample_15m_120",
+          "split_id": "sample_split",
+          "sample_id": "sample_set_20260318",
+          "expected_n": 96,
+          "valid_n": 96,
+          "assessment_kwh": 920,
+          "target_kwh": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "scenario":"pv_ultra_short","station":"sd_feicheng",
+  "test_months":["2026-02-01","2026-03-01","2026-04-01"],"train_window_months":12,
+  "hyperparams":{
+    "model":"Unet","train_epochs":30,"loss":"l1loss","batch_size":128,"learning_rate":0.005,
+    "optimizer":"AdamW","norm_method":"standard","image_size":6,"feature_map_channels":[64,128,256],
+    "opt_kwargs":{"weight_decay":0.001},"patience":12,
+    "validation":{"valid_size":2016,"kfold":"false"},"seq_len":192,"predict_mode":"TimeSeries","model_init_level":1
+  },
+  "pv_optim":{"night_zero":true,"use_assessment_loss":true},
+  "data_deal":1,"install_capacity":20000,
+  "code_state":{"framework":"gate_a_baseline_20260907","dirty":false},
+  "data_state":{"original_data_path":"/mnt/predict_system/old_system/pv-data/sd_feicheng","files":8760,"bytes":5730786961},
+  "acceptance":{"metric":"assessment_kwh","target":{"op":"<=","value":33000}},
+  "budget":{"max_wall_seconds":14400},"safety_contract":null,"created_by":"replay:gate_a","exp_id":"E20260907001"
+}

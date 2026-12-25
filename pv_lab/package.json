@@ -1,0 +1,6 @@
+{
+  "name": "pv-experiment-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node tests/frontend.mjs"}
+}
